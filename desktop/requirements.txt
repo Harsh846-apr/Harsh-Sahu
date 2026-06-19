@@ -1,0 +1,3 @@
+# Python Desktop Application Dependencies
+pywebview>=5.1
+# sqlite3 is pre-installed natively in python

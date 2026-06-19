@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile containing level, xp, and personal details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "isGuest": { "type": "boolean" }
+      },
+      "required": ["id", "displayName", "email", "xp", "level", "isGuest"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "A daily or weekly recurring habit to track.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "string" },
+        "frequency": { "type": "string" },
+        "xpReward": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "streak": { "type": "number" },
+        "completedToday": { "type": "boolean" },
+        "history": { "type": "array" }
+      },
+      "required": ["id", "name", "category", "priority", "frequency", "xpReward", "createdAt", "streak", "completedToday", "history"]
+    },
+    "TodoItem": {
+      "title": "TodoItem",
+      "description": "A simple daily tasks checklist item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "text", "completed", "createdAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Configuration state for theme, alerts, and reminder timings.",
+      "type": "object",
+      "properties": {
+        "theme": { "type": "string" },
+        "dailyFocusHabitId": { "type": "string" },
+        "enableNotifications": { "type": "boolean" },
+        "reminderTime": { "type": "string" }
+      },
+      "required": ["theme", "dailyFocusHabitId", "enableNotifications", "reminderTime"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Top-level user information."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "Subcollection of habits managed by the user."
+    },
+    "/users/{userId}/todos/{todoId}": {
+      "schema": "TodoItem",
+      "description": "Subcollection of standard daily to-do items."
+    },
+    "/users/{userId}/settings/{settingsId}": {
+      "schema": "AppSettings",
+      "description": "User specific app settings and alerts configuration."
+    }
+  }
+}

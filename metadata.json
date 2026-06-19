@@ -1,0 +1,6 @@
+{
+  "name": "Desktop Habit Tracker",
+  "description": "A production-ready, installable desktop Habit Tracker with gamification, visual analytics, and offline support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
